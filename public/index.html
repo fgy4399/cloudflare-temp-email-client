@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指定子域名临时邮箱</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Cloudflare Temp Email Client</p>
+        <h1>把分散的临时邮箱收进一个入口</h1>
+        <p class="lede">
+          选择已配置域名，按需加子域名，创建后直接收件。Admin 密码留在后端代理里，浏览器只保存当前邮箱的 Address JWT。
+        </p>
+      </section>
+
+      <section class="panel create-panel" aria-labelledby="create-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Compose</p>
+            <h2 id="create-title">创建邮箱地址</h2>
+          </div>
+          <div class="address-preview" aria-live="polite">
+            <span>即将创建</span>
+            <strong id="address-preview">project001@vmemory.space</strong>
+          </div>
+        </div>
+        <div class="composer-body">
+          <div class="access-row">
+            <label>
+              访问令牌
+              <input id="app-token" name="appToken" type="password" autocomplete="current-password" placeholder="APP_ACCESS_TOKEN">
+            </label>
+            <button id="save-token" class="secondary" type="button">保存令牌</button>
+          </div>
+        <form id="create-form" class="form-grid">
+            <div class="fields-row">
+              <label>
+                邮箱名称
+                <input id="name" name="name" autocomplete="off" inputmode="latin" pattern="[a-z0-9]+" placeholder="project001" required>
+              </label>
+              <label>
+                子域名（可空）
+                <input id="subdomain" name="subdomain" autocomplete="off" placeholder="team 或 dev.team">
+              </label>
+              <label>
+                域名
+                <select id="domain" name="domain" required>
+                  <option value="">请选择域名</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-actions">
+              <label class="checkbox-row">
+                <input id="enable-prefix" name="enablePrefix" type="checkbox">
+                <span>启用 cloudflare_temp_email 的 PREFIX</span>
+              </label>
+              <button type="submit">创建邮箱</button>
+            </div>
+        </form>
+        </div>
+        <p id="create-message" class="message" role="status"></p>
+      </section>
+
+      <section class="layout">
+        <section class="panel mailbox-panel" aria-labelledby="mailbox-title">
+          <div class="toolbar">
+            <div>
+              <p class="section-kicker">Mailbox</p>
+              <h2 id="mailbox-title">当前邮箱</h2>
+            </div>
+            <button id="refresh" class="secondary" type="button">刷新收件箱</button>
+          </div>
+          <div id="mailbox-empty" class="empty-state">
+            还没有邮箱。先创建一个，比如 `github.team.example.com` 这种，别光盯着主域名薅。
+          </div>
+          <div id="mailbox-card" class="mailbox-card hidden">
+            <div class="mailbox-meta">
+              <div>
+                <span class="muted">Backend</span>
+                <strong id="current-backend"></strong>
+              </div>
+              <div class="address-field">
+                <span class="muted">Address</span>
+                <strong id="current-address"></strong>
+              </div>
+            </div>
+            <div class="mailbox-actions">
+              <button id="copy-address" class="ghost" type="button">复制地址</button>
+              <button id="clear-session" class="ghost danger" type="button">清空当前邮箱</button>
+            </div>
+          </div>
+          <div id="mail-list" class="mail-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel detail-panel" aria-labelledby="detail-title">
+          <p class="section-kicker">Preview</p>
+          <h2 id="detail-title">邮件详情</h2>
+          <article id="mail-detail" class="mail-detail">
+            <p class="empty-state">选择一封邮件查看内容。</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <template id="mail-row-template">
+      <button class="mail-row" type="button">
+        <span class="mail-subject"></span>
+        <span class="mail-meta"></span>
+      </button>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
